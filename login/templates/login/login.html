@@ -6,21 +6,54 @@
 {% endblock titulo %}
 
 
+
+{% block head %}
+<style>
+.fondo-login {
+    position: relative;
+    min-height: 100vh;
+    background-color: #000 !important; 
+}
+
+.fondo-login::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('{% static "img/ferreteria.png" %}') no-repeat center center fixed;
+    background-size: cover;
+    opacity: 0.8; 
+    z-index: 0;
+}
+
+.fondo-login > div {
+    position: relative;
+    z-index: 1;
+}
+
+</style>
+{% endblock head %}
+    
+
 {% block contenido %}
 {% include 'botonTema.html' %}
-    <div class="d-flex min-vh-100 bg-body-tertiary">
-        <div class="text-center bg-dark-subtle p-5 rounded-5 m-auto">
+    <div class="fondo-login d-flex min-vh-100"> 
+    <div class="text-center bg-dark-subtle bg-opacity-75 p-5 rounded-5 m-auto shadow-lg">
             <main class="form-signin">
                 <form method="post">
+                    {% csrf_token %}
                     <img class="mb-4" src="{% static 'img/logo.png' %}" alt="" width="102" height="87" />
                     <h1 class="h4 mb-3 fw-normal">{{ empresa }}</h1>
                     <h1 class="h2 mb-3 fw-normal">{{ encabezado }}</h1>
                     <div class="form-floating">
-                        <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" />
-                        <label for="floatingInput">Email</label>
+                        <input type="text" class="form-control" id="floatingInput" placeholder="Nombre de usuario" name="username" />
+                        <label for="floatingInput">Usuario</label>
                     </div>
                     <div class="form-floating">
-                        <input type="password" class="form-control" id="floatingPassword" placeholder="Password" />
+                        <input type="password" class="form-control" id="floatingPassword" placeholder="Contraseña" name="password" />
                         <label for="floatingPassword">Contraseña</label>
                     </div>
                     <div class="form-check text-start my-3">
@@ -32,7 +65,10 @@
                     <button class="btn btn-primary w-100 py-2" type="submit">
                         Iniciar sesión
                     </button>
-                    <p class="mt-5 mb-3 text-body-secondary">&copy; 2017–2026</p>
+                    <div class="mt-3">
+                        <span class="mb-3 text-danger" >{{ msj }}</span>
+                        <p class="mt-3 text-body-secondary">&copy; 2017–2026</p>
+                    </div>
                 </form>
             </main>
         </div>

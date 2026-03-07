@@ -84,3 +84,11 @@
 .bd-mode-toggle .dropdown-menu .active .bi {
     display: block !important;
 }
+
+.form-signin {
+    max-width: 400px;
+}
+
+.bg-dark-subtle.bg-opacity-90 {
+    backdrop-filter: blur(10px);
+}

@@ -1,0 +1,35 @@
+=====================================
+Uso del shell de python desde Django
+=====================================
+
+python manage.py shell
+	
+from empleados.models import Empleado
+	
+empleado1 = Empleado(cedula='13723348',nombres='martha maria',apellidos='mireles diaz',sueldo_mensual=870,fecha_nac='1982-10-17')
+	
+empleado1.save()
+	
+empleado2 = Empleado.objects.create(cedula='11077159',nombres='alfredo',apellidos='jimenez',sueldo_mensual=1650,fecha_nac='1978-06-27')
+
+exit()
+
+============================================================================================================================
+
+python manage.py shell
+
+from django.contrib.auth.models import User
+
+user1 = User(username='yamileth',last_name='balza',email='yamilet@gmail.com')
+
+user1.set_password('yamileth123')
+
+user1.save()
+
+user2 = User.objects.create(username='carlos',last_name='flores',email='carlosflores@gmail.com')
+
+user2.set_password('carlos123')
+
+user2.save()
+
+exit()
