@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+
+{% block titulo %}
+    {{ titulo }}
+{% endblock titulo %}
+    
+
+
+{% block contenido %}
+    {% include 'menu.html' %}
+    {% include 'sidebar.html' %}
+    <h1>{{ encabezado }}</h1>
+{% endblock contenido %}
+
+
+    

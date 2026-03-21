@@ -1,0 +1,8 @@
+<form action="" method="post">
+    {% csrf_token %}
+
+    {{ formulario.as_p }}
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="{% url 'usuarios' %}" class="btn btn-info">Cancelar</a>
+</form>

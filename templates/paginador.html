@@ -1,0 +1,33 @@
+{% if paginator.num_pages > 1 %}
+<div class="d-flex justify-content-center">
+    <ul class="pagination">
+        {% if entity.has_previous %}
+            <li class="page-item d-none d-sm-block"><a class="page-link" href="?page={{ entity.previous_page_number }}#pagtable"><i class="ion-chevron-left"></i></a></li>
+        {% endif %}
+        {% for page in paginator.page_range %}
+
+            {% if page == entity.number and page %}
+            <li class="page-item">
+                <a class="page-link"><span class="text-center">Página {{ entity.number }} de {{ paginator.num_pages }} </span></a>
+            </li>    
+            {% endif %}
+
+        {% endfor %}
+        {% if entity.has_next %}
+            <li class="page-item d-none d-sm-block">
+                <a class="page-link" href="?page={{ entity.next_page_number }}#pagtable"><i class="ion-chevron-right"></i></a>
+            </li>
+        {% endif %}
+    </ul>
+</div>
+<div class="d-flex justify-content-center d-sm-none">            
+    {% if entity.has_previous %}
+        <span class="page-item"><a  class="page-link" href="?page={{ entity.previous_page_number }}#pagtable"><i class="ion-chevron-right"></i></a></span>
+    {% endif %}
+    {% if entity.has_next %}
+        <span class="page-item"><a class="page-link" href="?page={{ entity.next_page_number }}#pagtable"><i class="ion-chevron-left"></i></a></span>
+    {% endif %}
+    <br>
+    <br>
+</div>
+{% endif %}
