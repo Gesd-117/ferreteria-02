@@ -68,4 +68,4 @@ def borrar_usuario(request, id):
     
     messages.success(request, f'El usuario {nombre_usuario} fue borrado exitosamente', extra_tags='tag1 tag2')
     
-    return redirect('usuario')
+    return redirect('usuarios')
